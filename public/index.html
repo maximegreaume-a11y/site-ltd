@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LTD Sandy Shores</title>
+<style>
+:root{--bg:#1c0f09;--panel:#2b1810;--line:#5a3418;--or:#ff8a3d;--gold:#ffc43d;--txt:#fbeedd;--mute:#c9a58a;--ok:#2f7d46;--bad:#a8323a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px));padding-top:env(safe-area-inset-top,0px)}
+h1,h2,h3{line-height:1.15;margin:0 0 .5rem}
+h1{font-size:1.7rem;color:var(--gold);font-weight:800}
+h2{font-size:1.25rem}
+a{color:var(--gold)}
+header{display:flex;align-items:center;gap:.75rem;padding:.9rem 1rem;border-bottom:2px solid var(--or);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--or);color:#2b1810;font-weight:900;display:grid;place-items:center;font-size:.8rem;letter-spacing:-.5px}
+header b{font-size:1.05rem}
+main{max-width:860px;margin:0 auto;padding:1rem}
+section{display:none}section.on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.btn{display:inline-block;background:var(--or);color:#2b1810;border:0;border-radius:10px;padding:.7rem 1.1rem;font:700 1rem inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.sm{padding:.35rem .65rem;font-size:.9rem}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,nav button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+input[type=text],input[type=password],input[type=tel],textarea{width:100%;background:#150a05;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:.7rem;font:inherit}
+textarea{min-height:84px;resize:vertical}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--panel);border-top:2px solid var(--or);padding-bottom:env(safe-area-inset-bottom,0px);z-index:9}
+nav button{flex:1;background:none;border:0;color:var(--mute);padding:.6rem .2rem;font:600 .78rem inherit;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:1.3rem}
+nav button.on{color:var(--gold)}
+.frame{width:100%;height:68vh;border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:.8rem}
+.row{display:flex;gap:.5rem;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .q{flex:1}
+.row.off .q{opacity:.45;text-decoration:line-through}
+.tools{display:flex;gap:.3rem;flex-wrap:wrap}
+.mute{color:var(--mute);font-size:.92rem}
+.msg{padding:.7rem 1rem;border-radius:10px;margin:.8rem 0;background:#3b2412;border:1px solid var(--or)}
+.cv{background:#fff;color:#222;border-radius:12px;padding:1.4rem}
+.cv h2{color:#8a3b00;border-bottom:2px solid #ff8a3d;padding-bottom:.3rem}
+.cv h3{font-size:1rem;color:#8a3b00;margin-top:1rem}
+.cv p{white-space:pre-wrap;margin:.2rem 0}
+details{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-bottom:.6rem;background:#150a05}
+summary{cursor:pointer;font-weight:700}
+.hidden{display:none!important}
+@media print{header,nav,.noprint{display:none!important}body{background:#fff;padding:0}.cv{padding:0}}
+@media (prefers-reduced-motion:no-preference){section.on{animation:in .2s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+.hero{text-align:center;padding:2.2rem 1rem;border:2px solid var(--or);border-radius:18px;margin-bottom:1rem;background:radial-gradient(circle at 50% 0,#6a3414 0,#2b1810 70%)}
+.logo.big{width:84px;height:84px;font-size:1.5rem;margin:0 auto 1rem;border-radius:20px}
+.hero p{color:var(--mute);margin:0 0 1.4rem}
+.btn.cta{font-size:1.15rem;padding:.95rem 1.6rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.tile{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-top:4px solid var(--or);border-radius:14px;padding:1rem;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:.25rem}
+.tile span{font-size:1.8rem}.tile small{color:var(--mute)}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){.tiles{grid-template-columns:1fr}}
+.hero{text-align:center;padding:2.2rem 1rem;border:2px solid var(--or);border-radius:18px;margin-bottom:1rem;background:radial-gradient(circle at 50% 0,#6a3414 0,#2b1810 70%)}
+.logo.big{width:84px;height:84px;font-size:1.5rem;margin:0 auto 1rem;border-radius:20px}
+.hero p{color:var(--mute);margin:0 0 1.4rem}
+.btn.cta{font-size:1.15rem;padding:.95rem 1.6rem}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.tile{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-top:4px solid var(--or);border-radius:14px;padding:1rem;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:.25rem}
+.tile span{font-size:1.8rem}.tile small{color:var(--mute)}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:480px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">LTD</div><div><b>LTD Sandy Shores</b><div class="mute" style="font-size:.8rem">Catalogue, emploi et partenaires</div></div></header>
+
+<main>
+<!-- ACCUEIL = CATALOGUE -->
+<section id="s-home" class="on">
+  <div class="hero">
+    <div class="logo big">LTD</div>
+    <h1>Bienvenue chez LTD Sandy Shores</h1>
+    <p>Tous les produits du LTD, en un seul endroit.</p>
+    <a class="btn cta" id="catLink" target="_blank" rel="noopener">Voir tous les produits</a>
+  </div>
+  <div class="tiles">
+    <button class="tile" data-go="cv"><span>📄</span><b>Créer mon CV</b><small>Répondez aux questions, envoyez votre CV</small></button>
+    <button class="tile" data-go="part"><span>🤝</span><b>Espace partenaires</b><small>Commandes et suivi pour les entreprises</small></button>
+  </div>
+</section>
+
+<!-- CV -->
+<section id="s-cv">
+  <h1>Créer mon CV</h1>
+  <p class="mute">Répondez aux questions puis envoyez votre CV. La direction le recevra directement.</p>
+  <div id="cvForm" class="card">
+    <label for="cvNom">Nom et prénom</label><input type="text" id="cvNom" placeholder="Ex : Mars Blake" autocomplete="name">
+    <label for="cvTel">Numéro de téléphone</label><input type="tel" id="cvTel" placeholder="Ex : 943-4633" autocomplete="tel">
+    <div id="cvQs"></div>
+    <p><button class="btn" id="cvGo">Envoyer mon CV</button></p>
+    <div id="cvErr" class="msg hidden"></div>
+  </div>
+  <div id="cvOk" class="card hidden">
+    <h2>✅ CV bien envoyé</h2>
+    <p>Votre CV a bien été transmis. La direction va s’en occuper et reviendra vers vous.</p>
+    <p><button class="btn alt" id="cvAgain">Envoyer un autre CV</button></p>
+  </div>
+</section>
+
+<!-- PARTENAIRES -->
+<section id="s-part">
+  <h1>Espace partenaires</h1>
+  <div class="card">
+    <p>Réservé aux entreprises partenaires : commandes, prix personnalisés et suivi de livraison.</p>
+    <a class="btn" id="partLink" target="_blank" rel="noopener">Accéder à l’espace partenaires</a>
+    <p class="mute hidden" id="partNone">L’adresse du site partenaires n’est pas encore renseignée (voir PARTNER_URL en haut du script).</p>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="s-admin">
+  <h1>Administration</h1>
+  <div id="adLogin" class="card">
+    <label for="adPw">Mot de passe</label><input type="password" id="adPw" autocomplete="current-password">
+    <p><button class="btn" id="adGo">Se connecter</button></p>
+    <div id="adErr" class="msg hidden">Mot de passe incorrect.</div>
+  </div>
+  <div id="adBox" class="hidden">
+    <div id="adMsg" class="msg hidden"></div>
+    <div class="card">
+      <h2>Questions du CV</h2>
+      <p class="mute">Cochez celles que les citoyens verront. Vous pouvez modifier, réordonner ou supprimer.</p>
+      <div style="display:flex;gap:.5rem"><input type="text" id="newQ" placeholder="Nouvelle question…" aria-label="Nouvelle question"><button class="btn" id="addQ">Ajouter</button></div>
+      <div id="qList"></div>
+    </div>
+    <div class="card">
+      <h2>CV reçus <span class="mute" id="cvCount"></span></h2>
+      <div id="cvList"></div>
+    </div>
+    <button class="btn alt" id="adOut">Se déconnecter</button>
+  </div>
+</section>
+</main>
+
+<nav aria-label="Navigation principale">
+  <button class="on" data-t="home"><span>🛍️</span>Catalogue</button>
+  <button data-t="cv"><span>📄</span>Mon CV</button>
+  <button data-t="part"><span>🤝</span>Partenaires</button>
+  <button data-t="admin"><span>🔒</span>Admin</button>
+</nav>
+
+<script>
+// ===== RÉGLAGES =====
+var CATALOGUE_URL = "https://site.blkcompany.org/sandy-shores/#catalogue";
+var PARTNER_URL   = "https://wondrous-liger-3d88d2.netlify.app/";
+// ====================
+var $ = function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+// Navigation
+function go(t){
+  document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id==="s-"+t)});
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});
+  window.scrollTo(0,0);
+  try{if(location.hash!=="#"+t)history.replaceState(null,"","#"+t)}catch(e){}
+}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){go(b.dataset.t)}});
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
+var h=location.hash.slice(1);if(["home","cv","part","admin"].indexOf(h)>-1)go(h);
+$("catLink").href=CATALOGUE_URL;
+if(PARTNER_URL){$("partLink").href=PARTNER_URL}else{$("partLink").classList.add("hidden");$("partNone").classList.remove("hidden")}
+
+// Appels au serveur
+var token="";try{token=sessionStorage.getItem("ss_tok")||""}catch(e){}
+function setTok(t){token=t;try{t?sessionStorage.setItem("ss_tok",t):sessionStorage.removeItem("ss_tok")}catch(e){}}
+function api(path,o){
+  o=o||{};var hd={"Content-Type":"application/json"};
+  if(o.auth&&token)hd.Authorization="Bearer "+token;
+  return fetch("/api"+path,{method:o.method||"GET",headers:hd,body:o.body!==undefined?JSON.stringify(o.body):undefined}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(d){
+      if(r.status===401&&o.auth)logout();
+      if(!r.ok)throw new Error(d.error||"Erreur "+r.status);
+      return d;
+    });
+  });
+}
+
+// CV citoyen
+var cvQ=[];
+function loadCv(){
+  $("cvGo").disabled=true;
+  $("cvQs").innerHTML='<p class="mute">Chargement des questions…</p>';
+  api("/questions").then(function(q){
+    cvQ=q;
+    $("cvQs").innerHTML=q.map(function(x,i){return '<label for="a_'+esc(x.id)+'">'+(i+1)+'. '+esc(x.t)+'</label><textarea id="a_'+esc(x.id)+'"></textarea>'}).join("");
+    $("cvGo").disabled=false;
+  }).catch(function(){
+    $("cvQs").innerHTML='<div class="msg">Impossible de charger les questions. Vérifiez votre connexion. <button class="btn alt sm" id="cvRetry">Réessayer</button></div>';
+    $("cvRetry").onclick=loadCv;
+  });
+}
+$("cvGo").onclick=function(){
+  var nom=$("cvNom").value.trim(),tel=$("cvTel").value.trim(),err=$("cvErr"),btn=this;
+  if(!nom||!tel){err.textContent="Indiquez votre nom et votre numéro de téléphone.";err.classList.remove("hidden");return}
+  err.classList.add("hidden");btn.disabled=true;btn.textContent="Envoi en cours…";
+  var rep=cvQ.map(function(q){return {q:q.t,a:$("a_"+q.id).value.trim()}});
+  api("/cv",{method:"POST",body:{nom:nom,tel:tel,rep:rep}}).then(function(){
+    $("cvForm").classList.add("hidden");$("cvOk").classList.remove("hidden");window.scrollTo(0,0);
+  }).catch(function(e){
+    err.textContent=(e.message||"Envoi impossible")+" Votre CV n’a pas été envoyé, réessayez.";err.classList.remove("hidden");
+  }).then(function(){btn.disabled=false;btn.textContent="Envoyer mon CV"});
+};
+$("cvAgain").onclick=function(){$("cvOk").classList.add("hidden");$("cvForm").classList.remove("hidden");$("cvNom").value="";$("cvTel").value="";loadCv()};
+
+// Admin
+var Q=[],C=[];
+function note(t){var m=$("adMsg");m.textContent=t;m.classList.toggle("hidden",!t)}
+function logout(){setTok("");$("adBox").classList.add("hidden");$("adLogin").classList.remove("hidden")}
+function showAdmin(){$("adLogin").classList.add("hidden");$("adBox").classList.remove("hidden");loadAdmin()}
+function loadAdmin(){
+  Promise.all([api("/admin/questions",{auth:1}),api("/admin/cvs",{auth:1})]).then(function(r){Q=r[0];C=r[1];note("");renderAdmin()}).catch(function(e){note(e.message)});
+}
+function saveQ(){api("/admin/questions",{method:"PUT",auth:1,body:Q}).then(function(l){Q=l;note("");renderAdmin();loadCv()}).catch(function(e){note(e.message)})}
+function renderAdmin(){
+  $("qList").innerHTML=Q.map(function(q,i){
+    return '<div class="row'+(q.on?'':' off')+'"><input type="checkbox" aria-label="Afficher cette question" data-a="on" data-i="'+i+'"'+(q.on?' checked':'')+'><div class="q">'+esc(q.t)+'</div><div class="tools">'
+    +'<button class="btn alt sm" data-a="edit" data-i="'+i+'" aria-label="Modifier">✏️</button>'
+    +'<button class="btn alt sm" data-a="up" data-i="'+i+'" aria-label="Monter"'+(i?'':' disabled')+'>↑</button>'
+    +'<button class="btn alt sm" data-a="down" data-i="'+i+'" aria-label="Descendre"'+(i<Q.length-1?'':' disabled')+'>↓</button>'
+    +'<button class="btn alt sm" data-a="del" data-i="'+i+'" aria-label="Supprimer">🗑️</button></div></div>';
+  }).join("")||'<p class="mute">Aucune question. Ajoutez-en une ci-dessus.</p>';
+  $("cvCount").textContent="("+C.length+")";
+  $("cvList").innerHTML=C.map(function(c){
+    return '<details><summary>'+esc(c.nom)+' · '+esc(c.tel)+' · '+esc(new Date(c.date).toLocaleString("fr-FR"))+'</summary>'+c.rep.map(function(r){return '<p><b>'+esc(r.q)+'</b><br>'+esc(r.a||"—")+'</p>'}).join("")+'<button class="btn alt sm" data-a="delcv" data-id="'+esc(c.id)+'">Supprimer ce CV</button></details>';
+  }).join("")||'<p class="mute">Aucun CV reçu pour le moment.</p>';
+}
+$("adBox").addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b||b.type==="checkbox")return;
+  var i=+b.dataset.i,a=b.dataset.a;
+  if(a==="up"&&i>0){var t=Q[i];Q[i]=Q[i-1];Q[i-1]=t;saveQ()}
+  if(a==="down"&&i<Q.length-1){var t2=Q[i];Q[i]=Q[i+1];Q[i+1]=t2;saveQ()}
+  if(a==="edit"){var n=prompt("Modifier la question",Q[i].t);if(n&&n.trim()){Q[i].t=n.trim();saveQ()}}
+  if(a==="del"&&confirm("Supprimer cette question ?")){Q.splice(i,1);saveQ()}
+  if(a==="delcv"&&confirm("Supprimer ce CV ?"))api("/admin/cvs/"+b.dataset.id,{method:"DELETE",auth:1}).then(loadAdmin).catch(function(e){note(e.message)});
+});
+$("adBox").addEventListener("change",function(e){var c=e.target;if(c.dataset.a==="on"){Q[+c.dataset.i].on=c.checked;saveQ()}});
+$("addQ").onclick=function(){var v=$("newQ").value.trim();if(!v)return;Q.push({id:"q"+Date.now(),t:v,on:true});$("newQ").value="";saveQ()};
+$("adGo").onclick=function(){
+  api("/login",{method:"POST",body:{password:$("adPw").value}}).then(function(d){
+    setTok(d.token);$("adPw").value="";$("adErr").classList.add("hidden");showAdmin();
+  }).catch(function(e){$("adErr").textContent=e.message;$("adErr").classList.remove("hidden")});
+};
+$("adPw").addEventListener("keydown",function(e){if(e.key==="Enter")$("adGo").click()});
+$("adOut").onclick=logout;
+loadCv();
+if(token)showAdmin();
+</script>
+</body>
+</html>
