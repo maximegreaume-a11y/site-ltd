@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LTD Sandy Shores</title>
+<link rel="icon" href="logo.png" type="image/png">
 <style>
 :root{--bg:#1c0f09;--panel:#2b1810;--line:#5a3418;--or:#ff8a3d;--gold:#ffc43d;--txt:#fbeedd;--mute:#c9a58a;--ok:#2f7d46;--bad:#a8323a}
 *{box-sizing:border-box}
@@ -66,16 +67,18 @@ summary{cursor:pointer;font-weight:700}
 .tile span{font-size:1.8rem}.tile small{color:var(--mute)}
 .tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:480px){.tiles{grid-template-columns:1fr}}
+img.logo{background:none;object-fit:cover;display:block}
+img.logo.big{width:150px;height:150px;border-radius:24px;margin:0 auto 1rem}
 </style>
 </head>
 <body>
-<header><div class="logo">LTD</div><div><b>LTD Sandy Shores</b><div class="mute" style="font-size:.8rem">Catalogue, emploi et partenaires</div></div></header>
+<header><img class="logo" src="logo.png" alt="LTD Sandy Shores"><div><b>LTD Sandy Shores</b><div class="mute" style="font-size:.8rem">Catalogue, emploi et partenaires</div></div></header>
 
 <main>
 <!-- ACCUEIL = CATALOGUE -->
 <section id="s-home" class="on">
   <div class="hero">
-    <div class="logo big">LTD</div>
+    <img class="logo big" src="logo.png" alt="LTD Sandy Shores">
     <h1>Bienvenue chez LTD Sandy Shores</h1>
     <p>Tous les produits du LTD, en un seul endroit.</p>
     <a class="btn cta" id="catLink" target="_blank" rel="noopener">Voir tous les produits</a>
